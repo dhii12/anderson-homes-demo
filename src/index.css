@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-paper: #f2eee6;
+  --color-stone: #e7e1d5;
+  --color-card: #faf8f4;
+  --color-ink: #171614;
+  --color-ink-muted: #5c5851;
+  --color-obsidian: #111210;
+  --color-obsidian-card: #1a1b18;
+  --color-bone: #f4f0e8;
+  --color-bone-muted: #a39d93;
+  --color-bronze: #9a7442;
+  --color-bronze-light: #c8a46e;
+}
+
+:root {
+  --ground-paper: #f2eee6;
+  --surface-stone: #e7e1d5;
+  --surface-card: #faf8f4;
+  --ground-ink: #111210;
+  --surface-ink: #1a1b18;
+  --ink: #171614;
+  --ink-muted: #5c5851;
+  --bone: #f4f0e8;
+  --bone-muted: #a39d93;
+  --accent: #9a7442;
+  --accent-light: #c8a46e;
+  --line-light: rgba(23, 22, 20, 0.12);
+  --line-dark: rgba(244, 240, 232, 0.14);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--ground-ink);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--bone);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Typography helpers */
+.font-editorial {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.font-mono-hud {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.display-hero {
+  font-size: clamp(2.65rem, 6.2vw, 5.5rem);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+}
+
+.display-section {
+  font-size: clamp(2rem, 4.2vw, 3.65rem);
+  font-weight: 400;
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+}
+
+.container-arch {
+  width: 100%;
+  max-width: 1380px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+/* Scroll-driven pinned stage primitives (Scrolltide engine.md) */
+.stage {
+  position: relative;
+}
+
+.stage__pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* Reveals that never leave a blank page without JS (Scrolltide reveals.md) */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 0.8s var(--ease-out-expo),
+    transform 0.8s var(--ease-out-expo);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Hairline dividers */
+.hairline-light {
+  border-color: var(--line-light);
+}
+
+.hairline-dark {
+  border-color: var(--line-dark);
+}
+
+/* Action buttons — Scrolltide pill actions + restrained transitions */
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 999px;
+  padding: 0.82rem 1.55rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 200ms var(--ease-snap),
+    color 200ms var(--ease-snap),
+    border-color 200ms var(--ease-snap),
+    opacity 200ms var(--ease-snap);
+}
+
+.btn-pill-dark {
+  background-color: var(--ink);
+  color: var(--bone);
+  border: 1px solid var(--ink);
+}
+
+.btn-pill-dark:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--bone);
+}
+
+.btn-pill-light {
+  background-color: var(--bone);
+  color: var(--ink);
+  border: 1px solid var(--bone);
+}
+
+.btn-pill-light:hover {
+  background-color: var(--accent-light);
+  border-color: var(--accent-light);
+  color: var(--ground-ink);
+}
+
+.btn-pill-outline-light {
+  background-color: transparent;
+  color: var(--bone);
+  border: 1px solid rgba(244, 240, 232, 0.28);
+}
+
+.btn-pill-outline-light:hover {
+  border-color: var(--bone);
+  background-color: rgba(244, 240, 232, 0.08);
+}
+
+.btn-pill-outline-dark {
+  background-color: transparent;
+  color: var(--ink);
+  border: 1px solid rgba(23, 22, 20, 0.24);
+}
+
+.btn-pill-outline-dark:hover {
+  border-color: var(--ink);
+  background-color: rgba(23, 22, 20, 0.05);
+}
+
+/* Wordmark fit-to-width */
+.wordmark-fit {
+  display: inline-block;
+  white-space: nowrap;
+  line-height: 0.84;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+  user-select: none;
+}
+
+/* Subtle horizontal scrollbar hiding for tabs on narrow viewports */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
