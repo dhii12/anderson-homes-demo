@@ -208,7 +208,7 @@ export function ProcessPath() {
             >
               <div className="relative aspect-[16/10] overflow-hidden rounded-[6px] bg-[#E7E1D5]">
                 <img
-                  src={stage.image}
+                  src={asset(stage.image)}
                   alt={stage.imageCaption}
                   className="h-full w-full object-cover"
                   loading="lazy"
